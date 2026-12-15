@@ -1,6 +1,5 @@
 """Configuration management for the Poland Housing project."""
 
-import os
 from pathlib import Path
 from typing import Literal
 
