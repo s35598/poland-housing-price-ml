@@ -68,6 +68,7 @@ class Settings(BaseSettings):
     @property
     def preprocessor_path(self) -> Path:
         return self.models_dir / "preprocessor.joblib"
+
     model_type: Literal["lightgbm", "xgboost", "random_forest", "linear"] = "lightgbm"
 
     # Training settings
