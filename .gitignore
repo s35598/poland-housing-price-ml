@@ -221,3 +221,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project-specific
+# Data files (generated, not committed)
+data/raw/*.csv
+data/processed/*.csv
+# Keep sample data for testing
+!data/sample/apartments_sample.csv
+
+# Model artifacts (generated during training)
+models/*.joblib
+models/*.json
+!models/.gitkeep
+
+# MLflow
+mlruns/
