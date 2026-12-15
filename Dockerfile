@@ -4,7 +4,7 @@
 # =============================================================================
 # Stage 1: Builder
 # =============================================================================
-FROM python:3.11-slim as builder
+FROM python:3.11-slim AS builder
 
 WORKDIR /app
 
@@ -13,15 +13,19 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Python dependencies
+# Copy source code needed for building
 COPY pyproject.toml .
+COPY src/ src/
+COPY README.md .
+
+# Install Python dependencies and build wheel
 RUN pip install --no-cache-dir build && \
     pip wheel --no-cache-dir --wheel-dir /wheels .
 
 # =============================================================================
 # Stage 2: Runtime
 # =============================================================================
-FROM python:3.11-slim as runtime
+FROM python:3.11-slim AS runtime
 
 WORKDIR /app
 
@@ -37,8 +41,10 @@ RUN pip install --no-cache-dir /wheels/*.whl && rm -rf /wheels
 
 # Copy application code
 COPY src/ src/
-COPY models/ models/
 COPY data/sample/ data/sample/
+
+# Create models directory
+RUN mkdir -p models && chown appuser:appuser models
 
 # Set environment variables
 ENV PYTHONPATH=/app/src
